@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Dashboard - Secure Platform</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .item {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 5px;
+            background: #eee;
+            display: inline-block;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+
+        .logout {
+            color: red;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #eee;
+        }
+
+.admin-dashboard {
+    width: 500px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+.admin-dashboard hr {
+    border: none;
+    border-top: 1px solid #777;
+    margin: 20px 0;
+}
+
+.admin-dashboard h2 {
+    margin: 15px 0 20px 0;
+}
+
+.admin-button {
+    display: block !important;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #eeeeee !important;
+    color: #222 !important;
+    text-decoration: none;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.admin-button:hover {
+    background-color: #dddddd !important;
+}
+.admin-button:hover {
+    background: #dddddd;
+}
+
+.logout-button {
+    display: block !important;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #eeeeee !important;
+    color: #222 !important;
+    text-decoration: none;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 4px;
+    text-align: center;
+}
+.logout-button:hover {
+    background: #dddddd;
+}
+
+.admin-header {
+    width: 500px;
+    margin: 30px auto 0 auto;
+    text-align: center;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            Welcome, {{ session["user_name"] }}!
+        </h1>
+
+        <p>
+            Role:
+            <strong>{{ session["role"] }}</strong>
+        </p>
+
+    </div>
+
+
+    <!-- ================= USER DASHBOARD ================= -->
+
+    {% if session["role"] == "user" %}
+
+
+    <!-- WORK DOCUMENTS -->
+
+<div class="section">
+
+    <h2>📄 Work Documents</h2>
+
+    {% if shared_assets %}
+
+        {% for asset in shared_assets %}
+
+        <div class="item">
+
+            <strong>{{ asset["filename"] }}</strong>
+
+            <p>
+                Type: {{ asset["type"] }}
+            </p>
+
+            <p>
+                Size: {{ asset["size"] }} bytes
+            </p>
+
+            <p>
+                Permission:
+                <strong>{{ asset["permission"] }}</strong>
+            </p>
+
+            <a
+                href="/user/assets/download/{{ asset['id'] }}"
+                class="button"
+            >
+                Download
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+            No documents have been shared with you yet.
+        </p>
+
+    {% endif %}
+
+</div>
+
+    <!-- TASK UPDATES -->
+
+    <div class="section">
+
+        <h2>📢 Task Updates</h2>
+
+        <div class="item">
+
+            <strong>Complete the security report</strong>
+
+            <p>
+                Please complete the assigned security report.
+            </p>
+
+            <p>
+                <strong>Priority:</strong> High
+            </p>
+
+            <p>
+                <strong>Deadline:</strong> 2 October 2026
+            </p>
+
+        </div>
+
+        <div class="item">
+
+            <strong>Review project documentation</strong>
+
+            <p>
+                Review the latest project documentation.
+            </p>
+
+            <p>
+                <strong>Priority:</strong> Normal
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECENT WORK ACTIVITY -->
+
+    <div class="section">
+
+        <h2>🕒 Recent Work Activity</h2>
+
+        <div class="item">
+            Completed assigned security report
+        </div>
+
+        <div class="item">
+            Downloaded Security Guidelines.pdf
+        </div>
+
+        <div class="item">
+            Received a new update from manager
+        </div>
+
+        <div class="item">
+            <strong>Last activity:</strong> Today
+        </div>
+
+    </div>
+<hr>
+
+<a href="/logout" class="logout-button">
+    Logout
+</a>
+
+
+
+    {% endif %}
+
+
+
+    <!-- ================= MANAGER DASHBOARD ================= -->
+
+{% if session["role"] == "manager" %}
+
+    <!-- TEAM MEMBERS -->
+
+    <div class="section">
+
+        <h2>👥 Team Members</h2>
+
+        {% if team_members %}
+
+        <table>
+
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+            </tr>
+
+            {% for member in team_members %}
+
+            <tr>
+
+                <td>
+                    {{ member["name"] }}
+                </td>
+
+                <td>
+                    {{ member["email"] }}
+                </td>
+
+                <td>
+                    {{ member["role"] }}
+                </td>
+
+                <td>
+                    <span class="status">
+                        ⚪ Offline
+                    </span>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>No team members found.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- TASK PROGRESS -->
+
+    <div class="section">
+
+        <h2>📊 Task Progress</h2>
+
+        <div class="item">
+            <strong>Assigned:</strong> 8
+        </div>
+
+        <div class="item">
+            <strong>In Progress:</strong> 3
+        </div>
+
+        <div class="item">
+            <strong>Completed:</strong> 5
+        </div>
+
+        <div class="item">
+            <strong>Overall Progress:</strong> 62%
+        </div>
+
+    </div>
+
+
+    <!-- SHARE WORK DOCUMENTS -->
+
+    <div class="section">
+
+        <h2>📄 Share Work Documents</h2>
+
+        <p>
+            Share work-related documents with team members.
+        </p>
+
+        <a href="/assets" class="button">
+            Manage Work Documents
+        </a>
+
+    </div>
+
+
+    <!-- TEAM ACTIVITY -->
+
+    <div class="section">
+
+        <h2>📈 Team Activity</h2>
+
+        {% if team_activity %}
+
+            {% for activity in team_activity %}
+
+            <div class="item">
+
+                <strong>
+                    {{ activity["name"] }}
+                </strong>
+
+                <p>
+                    {{ activity["action"] }}
+                </p>
+
+                {% if activity["details"] %}
+
+                <p>
+                    {{ activity["details"] }}
+                </p>
+
+                {% endif %}
+
+                <small>
+                    {{ activity["created_at"] }}
+                </small>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No team activity available.</p>
+
+        {% endif %}
+
+    </div>
+<hr>
+
+<a href="/logout" class="logout-button">
+    Logout
+</a>
+
+
+{% endif %}
+<!-- ================= ADMIN DASHBOARD ================= -->
+
+{% if session["role"] == "admin" %}
+
+<div style="width: 500px; margin: 35px auto; text-align: center;">
+
+    <hr style="border: none; border-top: 1px solid #777; margin: 20px 0;">
+
+    <h2 style="margin: 15px 0 20px 0;">
+        Admin Controls
+    </h2>
+
+    <a href="/admin/users"
+       style="
+       display: block;
+       width: 100%;
+       box-sizing: border-box;
+       background-color: #eeeeee;
+       color: #222;
+       text-decoration: none;
+       padding: 12px 15px;
+       margin: 10px 0;
+       border-radius: 4px;
+       text-align: center;
+       ">
+        👥 User Management
+    </a>
+
+    <a href="/assets"
+       style="
+       display: block;
+       width: 100%;
+       box-sizing: border-box;
+       background-color: #eeeeee;
+       color: #222;
+       text-decoration: none;
+       padding: 12px 15px;
+       margin: 10px 0;
+       border-radius: 4px;
+       text-align: center;
+       ">
+        📁 Digital Asset Management
+    </a>
+
+    <a href="/security-dashboard"
+       style="
+       display: block;
+       width: 100%;
+       box-sizing: border-box;
+       background-color: #eeeeee;
+       color: #222;
+       text-decoration: none;
+       padding: 12px 15px;
+       margin: 10px 0;
+       border-radius: 4px;
+       text-align: center;
+       ">
+        🛡️ Security Dashboard
+    </a>
+
+    <a href="/audit-logs"
+       style="
+       display: block;
+       width: 100%;
+       box-sizing: border-box;
+       background-color: #eeeeee;
+       color: #222;
+       text-decoration: none;
+       padding: 12px 15px;
+       margin: 10px 0;
+       border-radius: 4px;
+       text-align: center;
+       ">
+        📋 Audit Logs
+    </a>
+
+    <hr style="border: none; border-top: 1px solid #777; margin: 20px 0;">
+
+    <a href="/logout"
+       style="
+       display: block;
+       width: 100%;
+       box-sizing: border-box;
+       background-color: #eeeeee;
+       color: #222;
+       text-decoration: none;
+       padding: 12px 15px;
+       margin: 10px 0;
+       border-radius: 4px;
+       text-align: center;
+       ">
+        Logout
+    </a>
+
+</div>
+
+{% endif %}
+</body>
+</html>

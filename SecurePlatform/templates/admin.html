@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            width: 500px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin: 8px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #777;
+            margin: 25px 0;
+        }
+
+        .admin-button {
+            display: block;
+            background: #eeeeee;
+            color: #222;
+            text-decoration: none;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        .admin-button:hover {
+            background: #dddddd;
+        }
+
+        .section {
+            margin-top: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        select, button {
+            padding: 5px;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+
+    <p>Welcome, {{ session["user_name"] }}!</p>
+    <p>
+        Your role:
+        <strong>{{ session["role"] }}</strong>
+    </p>
+
+    <hr>
+
+    <h2>Admin Controls</h2>
+
+    <a href="/admin/users" class="admin-button">
+        👥 User Management
+    </a>
+
+    <a href="/assets" class="admin-button">
+        📁 Digital Asset Management
+    </a>
+
+    <a href="/security-dashboard" class="admin-button">
+        🛡️ Security Dashboard
+    </a>
+
+    <a href="/audit-logs" class="admin-button">
+        📋 Audit Logs
+    </a>
+
+    <hr>
+
+
+    <hr>
+
+    <a href="/dashboard" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <a href="/logout" class="back">
+        Logout
+    </a>
+
+</div>
+
+</body>
+</html>

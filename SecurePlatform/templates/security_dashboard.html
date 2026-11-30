@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Dashboard - Secure Platform</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            width: 180px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Security Dashboard</h1>
+
+    <div class="cards">
+
+    <div class="card">
+        <h2>{{ security_score }}/100</h2>
+        <p>Security Score</p>
+    </div>
+
+<h2>Security Controls</h2>
+
+<table>
+
+    <tr>
+        <th>Security Control</th>
+        <th>Status</th>
+        <th>Points</th>
+    </tr>
+
+    <tr>
+        <td>Password Hashing</td>
+        <td>✅ Enabled</td>
+        <td>20/20</td>
+    </tr>
+
+    <tr>
+        <td>Role-Based Access Control</td>
+        <td>✅ Enabled</td>
+        <td>20/20</td>
+    </tr>
+
+    <tr>
+        <td>Multi-Factor Authentication</td>
+        <td>✅ Enabled</td>
+        <td>20/20</td>
+    </tr>
+
+    <tr>
+        <td>Audit Logging</td>
+        <td>✅ Enabled</td>
+        <td>20/20</td>
+    </tr>
+
+    <tr>
+        <td>Protected Digital Assets</td>
+        <td>✅ Enabled</td>
+        <td>20/20</td>
+    </tr>
+
+</table>
+
+        <div class="card">
+            <h2>{{ total_users }}</h2>
+            <p>Total Users</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ total_files }}</h2>
+            <p>Total Files</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ total_logs }}</h2>
+            <p>Total Audit Events</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ failed_logins }}</h2>
+            <p>Failed Authentication Attempts</p>
+        </div>
+
+    </div>
+
+    <h2>Recent Security Activity</h2>
+
+    <table>
+
+        <tr>
+            <th>User</th>
+            <th>Action</th>
+            <th>Details</th>
+            <th>IP Address</th>
+            <th>Time</th>
+        </tr>
+
+        {% for log in recent_logs %}
+
+        <tr>
+            <td>{{ log["name"] or "Unknown" }}</td>
+            <td>{{ log["action"] }}</td>
+            <td>{{ log["details"] }}</td>
+            <td>{{ log["ip_address"] }}</td>
+            <td>{{ log["created_at"] }}</td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="5">No audit activity yet.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <a href="/admin">← Back to Admin</a>
+
+</body>
+</html>
